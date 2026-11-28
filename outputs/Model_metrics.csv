@@ -1,0 +1,7 @@
+,1,5,10,100
+Accuracy,"tensor(0.6857, device='cuda:0')","tensor(0.7934, device='cuda:0')","tensor(0.7886, device='cuda:0')","tensor(0.7986, device='cuda:0')"
+F1 Score,"tensor(0.3750, device='cuda:0')","tensor(0.7175, device='cuda:0')","tensor(0.7177, device='cuda:0')","tensor(0.7317, device='cuda:0')"
+AUC-ROC,"tensor(0.8387, device='cuda:0')","tensor(0.8559, device='cuda:0')","tensor(0.8518, device='cuda:0')","tensor(0.8693, device='cuda:0')"
+Specificity,"tensor(0.9787, device='cuda:0')","tensor(0.8912, device='cuda:0')","tensor(0.8839, device='cuda:0')","tensor(0.8816, device='cuda:0')"
+Recall,"tensor(0.2383, device='cuda:0')","tensor(0.6492, device='cuda:0')","tensor(0.6524, device='cuda:0')","tensor(0.6770, device='cuda:0')"
+ECE,0.19851841926574706,0.12717603259427207,0.09896717021507877,0.025654201556602644
