@@ -178,9 +178,33 @@ The remaining curves (sensitivity, specificity, accuracy) are in `results/`.
 
 ### Calibration [Reliability Diagram]
 
+| SSL, 100% labels | Supervised, 100% labels |
+|---|---|
+| ![](outputs/Reliability-curve_p100_eval_data.png) | ![](outputs/Baseline_Reliability-curve_p100_eval_data.png) |
+
+ECE uses 10 equal-width bins. The SSL head tracks the diagonal closely (ECE 0.026). The supervised baseline is miscalibrated (ECE 0.176). Part of this gap may come from the baseline's short training (5 epochs), and frozen features with a small head tend to be well calibrated in general.
+
 
 ### Embedding Visualisation [t-SNE]
+
+![](outputs/tsne.png)
+
+- The image showcases t-sne visualisations of both the h and z embeddings.
+- The h and z embeddings are prodcued by the SSL encoder.
+- h is 512-d and z is 128-d.
+- t-SNE visualises them in 2-d with different classes having different colours.
+- This helps us visualise how clustered similar images are.
+
 ### Grad-CAM
+| Cancer cell not present [y=0] | Cancer cell present [y=1] |
+|---|---|
+|![](outputs/Grad-CAM_1.png)|![](outputs/Grad-CAM_0.png)|
+|![](outputs/Grad-CAM_2.png)|![](outputs/Grad-CAM_3.png)|
+
+- The GradCAM uses Pytorch hooks to get the gradients of the last conv layer of the ResNet18 architecture of the SSL Encoder.
+- It then takes a weighted sum of the feature maps and then it creates a heatmap.
+- The heatmap showcases and gives us an interpretable heatmap of which parts of the image prompted the model to give that particular label.
+
 
 ## Discussion 
 ## Limitations
