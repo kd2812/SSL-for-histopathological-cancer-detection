@@ -142,8 +142,43 @@ SSL-for-histopathological-cancer-detection/
 ## How to run  
 
 ## Results
+- All metrics are on a held-out set of ~70k labeled patches that were never used for pretraining or head training.
+- The SSL Encoder is frozen and only the classification head is trained.
+- The supervised baseline is the same RestNet18 architecture trained on 100% labels.
+- All runs use a single seed [42].
+
+### Summary
+
+- With only **1% of the labels (~700 images)**, the SSL model reaches **AUC 0.84**, about 90% of the supervised baseline trained on 100% of the labels (0.93).
+- At 5% of the labels, SSL reaches a slightly higher **F1 (0.72 vs 0.69)** than the supervised baseline, though the supervised model has the higher AUC.
+- At 100% of the labels, the SSL head is about **7× better calibrated** (ECE 0.026 vs 0.176). This advantage shrinks with fewer labels and disappears at 1%.
+- The supervised baseline has the best ranking performance (AUC 0.93).
+
 ### Efficiency Curve
+
+| Model | Labels | AUC | F1 | Sensitivity | Specificity | Accuracy | ECE |
+|---|---|---|---|---|---|---|---|
+| SSL + head | 1% | 0.839 | 0.375 | 0.238 | 0.979 | 0.686 | 0.199 |
+| SSL + head | 5% | 0.856 | 0.717 | 0.649 | 0.891 | 0.793 | 0.127 |
+| SSL + head | 10% | 0.852 | 0.718 | 0.652 | 0.884 | 0.789 | 0.099 |
+| SSL + head | 100% | 0.869 | 0.732 | 0.677 | 0.882 | 0.799 | 0.026 |
+| Supervised | 100% | 0.933 | 0.691 | 0.537 | 0.988 | 0.805 | 0.176 |
+
+
+| ![AUC vs label fraction](outputs/efficiency_AUC-ROC.png) | ![F1 vs label fraction](outputs/efficiency_F1_Score.png) | ![ECE vs label fraction](outputs/efficiency_ECE.png) |
+|---|---|---|
+
+The remaining curves (sensitivity, specificity, accuracy) are in `results/`.
+
+**Observations**
+- SSL performance saturates early: AUC goes from 0.839 at 1% to 0.869 at 100%, so most of the value comes from the pretrained features, not the number of labels.
+- F1 at 1% labels (0.375) is low because the head is under-trained on ~700 images and predicts the positive class rarely at the 0.5 threshold.
+- The supervised baseline has high specificity (0.988) but low sensitivity (0.537). It under-calls tumors at the 0.5 threshold, which is why its F1 trails despite the highest AUC.
+
+
 ### Calibration [Reliability Diagram]
+
+
 ### Embedding Visualisation [t-SNE]
 ### Grad-CAM
 
